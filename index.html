@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__mark">J</div>
+          <div>
+            <p class="brand__eyebrow">Workspace</p>
+            <h2>JobsFlow</h2>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sidebar navigation">
+          <a class="nav__item active" href="#">
+            <span>Overview</span>
+          </a>
+          <a class="nav__item" href="#">
+            <span>Applications</span>
+          </a>
+          <a class="nav__item" href="#">
+            <span>Interviews</span>
+          </a>
+          <a class="nav__item" href="#">
+            <span>Calendar</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h1>Job Application Dashboard</h1>
+          </div>
+          <button class="primary-btn" type="button">+ New application</button>
+        </header>
+
+        <section class="stats-grid" aria-label="Application statistics">
+          <article class="stat-card stat-card--total">
+            <div class="stat-card__icon">📈</div>
+            <div class="stat-card__content">
+              <p>Total</p>
+              <h3 id="totalApplications">0</h3>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card--applied">
+            <div class="stat-card__icon">📝</div>
+            <div class="stat-card__content">
+              <p>Applied</p>
+              <h3 id="appliedApplications">0</h3>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card--interview">
+            <div class="stat-card__icon">🎤</div>
+            <div class="stat-card__content">
+              <p>Interviews</p>
+              <h3 id="interviewApplications">0</h3>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card--rejected">
+            <div class="stat-card__icon">❌</div>
+            <div class="stat-card__content">
+              <p>Rejected</p>
+              <h3 id="rejectedApplications">0</h3>
+            </div>
+          </article>
+
+          <article class="stat-card stat-card--offer">
+            <div class="stat-card__icon">🏆</div>
+            <div class="stat-card__content">
+              <p>Offers</p>
+              <h3 id="offerApplications">0</h3>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel table-panel">
+            <div class="panel__header">
+              <h2>Applications</h2>
+
+              <div class="toolbar">
+                <label class="field search-field">
+                  <span>Search</span>
+                  <input id="searchInput" type="search" placeholder="Company or role" />
+                </label>
+
+                <label class="field select-field">
+                  <span>Status</span>
+                  <select id="filterStatus">
+                    <option value="all">All</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Offer">Offer</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applicationTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="panel form-panel">
+            <h2 id="formTitle">Add application</h2>
+
+            <form id="applicationForm" novalidate>
+              <label class="field">
+                <span>Company</span>
+                <input id="company" type="text" placeholder="Acme Corp" required />
+              </label>
+
+              <label class="field">
+                <span>Job title</span>
+                <input id="job-title" type="text" placeholder="Product Designer" required />
+              </label>
+
+              <label class="field">
+                <span>Date applied</span>
+                <input id="date" type="date" required />
+              </label>
+
+              <label class="field">
+                <span>Status</span>
+                <select id="status">
+                  <option value="Applied">Applied</option>
+                  <option value="Interview">Interview</option>
+                  <option value="Rejected">Rejected</option>
+                  <option value="Offer">Offer</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Notes</span>
+                <textarea id="notes" rows="4" placeholder="Keep track of follow-up details..."></textarea>
+              </label>
+
+              <button class="primary-btn submit-btn" type="submit">Add application</button>
+            </form>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
